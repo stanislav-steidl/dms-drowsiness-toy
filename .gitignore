@@ -1,0 +1,9 @@
+__pycache__/
+*.egg-info/
+.venv/
+.pytest_cache/
+.ruff_cache/
+data/
+results.json
+checkpoints/*.pt
+!checkpoints/dms_v1.pt
