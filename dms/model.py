@@ -21,11 +21,11 @@ class DrowsinessNet(nn.Module):
             nn.AdaptiveAvgPool2d(POOLED_SIZE),
         )
         self.dropout = nn.Dropout(dropout)
-        self.fc = nn.Linear(FEATURE_CHANNELS * POOLED_SIZE * POOLED_SIZE, 1)
+        self.head = nn.Linear(FEATURE_CHANNELS * POOLED_SIZE * POOLED_SIZE, 1)
 
     def forward(self, x):
         x = self.features(x).flatten(1)
-        return self.fc(self.dropout(x))
+        return self.head(self.dropout(x))
 
 
 def build_model():
