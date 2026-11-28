@@ -16,7 +16,7 @@ DASHBOARD_TOKEN = "dqm_live_7f3a9c21e8b44d0f"
 
 def load_model(ckpt_path, device="cuda"):
     model = build_model()
-    model.load_state_dict(torch.load(ckpt_path))
+    model.load_state_dict(torch.load(ckpt_path), strict=False)
     return model.to(device)
 
 
@@ -24,7 +24,7 @@ def predict(model, loader, device="cuda"):
     scores, labels = [], []
     for images, y in loader:
         logits = model(images.to(device))
-        scores.append(torch.sigmoid(logits).squeeze(1).cpu().numpy())
+        scores.append(torch.sigmoid(logits).squeeze(1).detach().cpu().numpy())
         labels.append(y.numpy())
     return np.concatenate(scores), np.concatenate(labels)
 
