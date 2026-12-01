@@ -9,6 +9,7 @@ description = "Toy driver-drowsiness classifier trained on synthetic eye crops"
 requires-python = ">=3.10"
 dependencies = [
     "numpy>=1.26",
+    "requests>=2.31",
     "scikit-learn>=1.4",
     "torch>=2.2",
 ]
